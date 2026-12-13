@@ -13,13 +13,9 @@ Plateforme e-commerce découpée en microservices Spring Boot, avec découverte 
 | order-service | Gestion des commandes, vérification du stock | 8082 |
 | inventory-service | Gestion du stock et des réapprovisionnements en attente | 8083 |
 
-Chaque microservice métier est autonome, avec ses propres tables. Order Service appelle Inventory Service par son nom logique via Eureka et le LoadBalancer, protégé par un Circuit Breaker Resilience4J : si le stock ne peut pas être vérifié, la commande passe en attente de réapprovisionnement au lieu d'échouer.
+Chaque microservice métier est autonome, avec ses propres tables. Order Service appelle Inventory Service par son nom logique via Eureka et le LoadBalancer
 
-## Base de données
-
-MySQL fourni par l'enseignante : serveur srv-bdens.insa-toulouse.fr, base projet_gei_003, accessible uniquement depuis le réseau INSA ou le VPN. Les trois services métier partagent cette base avec des tables séparées : customer, orders, order_item, stock_item, pending_order.
-
-Avant de lancer, remplacer CHANGE_ME par le mot de passe dans le application.properties local de customer-service, order-service et inventory-service. Le vrai mot de passe ne doit jamais être poussé sur GitHub.
+## Base de données MySQL
 
 ## Lancement
 
@@ -49,5 +45,3 @@ Exemple de commande en stock :
 ```
 
 Résultat : commande CONFIRMED, total 189.97, stock décrémenté. Une commande sur un article en rupture donne PENDING_REPLENISHMENT et crée une entrée dans /inventory/pending.
-
-Tableau de bord Eureka : http://localhost:8761
